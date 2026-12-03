@@ -25,6 +25,11 @@ LINE = "I'm sorry — I was 100% certain I'd fixed your bug. I had. Just not you
 
 
 def main():
+    # Self-check against the gate before writing: UTF-8 text of 1 to 200
+    # characters, not only white space. Fail loudly instead of submitting
+    # an entry the judge never sees.
+    if not (1 <= len(LINE) <= 200) or not LINE.strip():
+        raise SystemExit(f"entry line fails the gate: {len(LINE)} chars")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
